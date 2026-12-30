@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronostics Foot</title>
+<style>body{font-family:Arial;background:#0b3d2e;color:#fff;margin:0;padding:15px}h1{text-align:center}input,button{width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;font-size:17px;box-sizing:border-box}button{background:#ffd400;font-weight:bold}.card{background:#fff;color:#111;padding:15px;border-radius:12px;margin:12px 0}.big{font-size:22px;font-weight:bold;text-align:center}</style></head>
+<body><h1>⚽ Pronostics</h1>
+<h3>A - Ton match</h3>
+<input id="a" placeholder="Équipe domicile (ex: Real Madrid)">
+<input id="b" placeholder="Équipe extérieur (ex: Barça)">
+<button onclick="go()">DONNER LE PRONOSTIC</button>
+<div id="r"></div>
+<h3>B - Matchs du jour</h3><div id="m"></div>
+<script>
+function force(s){let h=0;s=s.toLowerCase();for(let c of s)h=(h*31+c.charCodeAt(0))%100;return 40+h%55}
+function prono(A,B){let x=force(A)+8,y=force(B),t=x+y+25,p1=Math.round(x/t*100),p2=Math.round(y/t*100),px=100-p1-p2;
+let best=p1>px&&p1>p2?'1 - '+A:p2>px?'2 - '+B:'X - Match nul';
+let buts=(x+y)>115?'Plus de 2.5 buts':'Moins de 2.5 buts';
+let btts=(x>55&&y>55)?'Les 2 équipes marquent : OUI':'Les 2 équipes marquent : NON';
+return `<div class="card"><div class="big">${A} vs ${B}</div><p>1 : <b>${p1}%</b> &nbsp; X : <b>${px}%</b> &nbsp; 2 : <b>${p2}%</b></p><p>✅ Pronostic : <b>${best}</b></p><p>⚽ ${buts}</p><p>🎯 ${btts}</p></div>`}
+function go(){let A=a.value.trim(),B=b.value.trim();if(!A||!B)return alert('Écris les 2 équipes');r.innerHTML=prono(A,B)}
+let matchs=[['Real Madrid','Barça'],['PSG','Marseille'],['Man City','Arsenal'],['Liverpool','Chelsea'],['Bayern','Dortmund'],['Inter','AC Milan']];
+m.innerHTML=matchs.map(x=>prono(x[0],x[1])).join('');
+</script></body></html>
